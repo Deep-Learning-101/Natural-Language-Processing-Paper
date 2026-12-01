@@ -36,6 +36,7 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
 >- **[Olmicro (Ai2：五個全開放小模型、275M 至 2.7B，混合 Gated DeltaNet 架構、64K 上下文、1,707 個中間檢查點全公開)](https://huggingface.co/blog/allenai/olmicro)** `[2026-11-30]` `[開源權重]` `[小模型]` `[混合架構]` `[Gated DeltaNet]` `[64K 上下文]` `[研究用基礎模型]` `[Apache 2.0]`
+>- **[Mistral Multimodal Embed (Clipstral：1.24B 多模態嵌入模型，圖像、影片、多語文字共用同一個 1,024 維向量空間，Apache 2.0 開源權重)](https://huggingface.co/mistralai/mistral-multimodal-embed-1B)** `[2026-11-30]` `[開源權重]` `[多模態嵌入]` `[圖像檢索]` `[影片檢索]` `[Apache 2.0]` `[1,024 維]`
 >- **[DFly2 (騰訊混元：借目標模型稀疏 KV 快取的投機解碼草稿模型、0.85B、長上下文解碼最高 4.2 倍)](https://arxiv.org/abs/2611.34776)** `[2026-11-26]` `[開源權重]` `[投機解碼]` `[推論加速]` `[稀疏注意力]` `[Apache 2.0]` `[長上下文]`
 >- **[Sakana Namazu Small (Sakana AI：30B 推理模型、Nemotron 3 Nano 底座再訓練、25 項基準平均勝過 4 倍大的 Nemotron 3 Super、BrowseComp 73.5)](https://sakana.ai/namazu-small)** `[2026-11-25]` `[推理模型]` `[30B]` `[Nemotron 3 Nano]` `[長文理解]` `[BrowseComp 73.5]`
 >- **[Inkling 2 Mini (Thinking Machines：循環 Transformer 首次做成開源權重模型、24 層中間 12 層每 token 跑 3 遍、26.4B／3.4B 激活、約 20GB 筆電可跑、Apache 2.0)](https://thinkingmachines.ai/news/inkling-2-mini/)** `[2026-11-21]` `[開源權重]` `[循環Transformer]` `[Agentic Coding]` `[本地部署]` `[Apache 2.0]`
@@ -44,7 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[MemT-1.0-Pro (MemTensor × NVIDIA：554B 記憶原生模型、每 token 激活 59B、歷史不用貼回上下文、記憶狀態可存檔再載入)](https://huggingface.co/MemTensor/MemT-1.0-Pro)** `[2026-11-24]` `[開源權重]` `[記憶原生]` `[MoE]` `[OpenMDW-1.1]` `[BEAM-1M 41.80]`
 >- **[SWE-2.1（Cognition：Kimi K3 純 RL 編碼模型、Terminal-Bench 4.1 翻倍至 50.0、ExploitBench 80.0、Devin 專用）](https://cognition.com/blog/swe-2-1)** `[2026-11-24]` 🔥 `[閉源]` `[編碼模型]` `[純強化學習]` `[Kimi K3]` `[Terminal-Bench 4.1 50.0]` `[Devin]`
 >- **[Anglian Water × Aiimi（英國水務 AI 加速器公布早期成果：控制室每人每天省約兩小時、污染事件一件大幅緩解、一件降到零衝擊）](https://itbrief.co.uk/story/anglian-water-ai-tools-cut-handover-time-pollution)** `[2026-11-24]` 🔥 `[企業落地]` `[水務]` `[控制室]` `[已上線]` `[污染防治]`
->- **[Ling-3.2-air (InclusionAI／螞蟻集團：124B 原生多模態混合線性 MoE、每 token 只激活 5.5B、MIT 開源權重、辦公室 Agent 基準大躍進)](https://huggingface.co/inclusionAI/Ling-3.2-air)** `[2026-11-23]` `[開源權重]` `[多模態]` `[混合線性MoE]` `[企業Agent]` `[MIT]` `[AA智慧指數23]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
@@ -1441,6 +1441,13 @@ SLM 是實現數據絕對隱私與端側斷網運行的首選。 在 8GB 記憶�
   * **量化基準 (皆 Meta 官方公布，模型卡基準表與論文 arXiv:2610.11316，尚未獨立複現；14 項中 11 項第一)**：封閉式決策：JevBench 原題 1.000、簡單題 1.000 (困難題 0.685，落後 OpenJev 的 0.766)；MMLU 0.837 (OpenJev 0.860 居首)；MMLU-Pro 0.671、MMMU 0.665、MMMU-Pro 0.513、VideoMMMU 0.646、NaturalBench 0.832、TempCompass 0.778，六項皆為對照組第一。開放式檢索：NanoBEIR 0.701、MMEB V3 圖像 0.816、影片 0.743 (與 WeMM-Embedder 9B 並列)、文件 0.827 (WeMM 0.833 居首)。對照組：MetaEncoder v0 (LoRA 版)、OpenJev、Jev-Omni、WeMM-Embedder 9B、Qwen3-VL-Embedder 8B。
   * **資源**：[🤗 HF 模型卡 facebook/meta-encoder-v1](https://huggingface.co/facebook/meta-encoder-v1) | [📄 論文 arXiv:2610.11316 (v2 修訂 2026-11-06)](https://arxiv.org/abs/2610.11316) | [🐙 評測程式碼 github.com/facebook/meta-encoder-eval](https://github.com/facebook/meta-encoder-eval)
   * **附註 (未獨立查證)**：窗口依據：HF 模型倉庫建立 2026-11-12T02:00:27Z (台北 11-12 10:00)；論文 v1 提交 2026-10-08、v2 修訂 2026-11-06，權重與程式碼公開下載始於 11-12 模型倉庫，窗口以倉庫建立日為準。參數量：模型卡未明載，以 safetensors 索引 total_size 56,863,590,400 位元組除以 bf16 每參數 2 位元組估算約 28.4B；論文稱骨幹為 30B 解碼器全量微調，兩數口徑不同 (總檔含 embedding head 等)，以索引實測為準。授權提醒：論文稱 open source，但模型卡授權欄位空白、未標 Apache 或其他授權，商用前請以模型卡為準；骨幹 Muse Glimmer 本身為 Apache 2.0 (次級整理)。所有基準皆 Meta 官方公布，尚未獨立複現。
+
+* **[Mistral Multimodal Embed (Clipstral：1.24B 多模態嵌入模型，圖像、影片、多語文字共用同一個 1,024 維向量空間，Apache 2.0 開源權重)](https://huggingface.co/mistralai/mistral-multimodal-embed-1B)** `[2026-11-30]` `[開源權重]` `[多模態嵌入]` `[圖像檢索]` `[影片檢索]` `[Apache 2.0]` `[1,024 維]`
+  * **核心優勢**：**Mistral 在 11 月 30 日推出的 Mistral Multimodal Embed（代號 Clipstral）：1.24B 參數的開源權重嵌入模型，一句話就能搜照片、搜影片、搜多語文字，全部落在同一個 1,024 維向量空間裡，檢索、零樣本分類與去重都變成最近鄰查詢。** 三塔雙編碼器：409M 視覺 Transformer（原生解析度與長寬比讀圖，預設 448 像素）、50M 時空編碼器（串起影片的 16 幀）、783M 多語文字編碼器（任意長度文字、無 token 上限）。官方數字：圖像檢索 80.2、影片檢索 64.0，在 37 項基準上對照 13 個 4B 以下開源編碼器，圖像與影片檢索皆為同級第一；單張 NVIDIA H100 或 H200 就能跑，可落地部署在自家機房或私有雲，資料不用出門。
+  * **解決痛點 / 推薦場景**：**解決了「媒體庫只能靠檔名與標籤搜，圖像一套編碼器、影片又一套，文字還得另建索引」的痛點。** 舊方法：照片、影片、文字各走各的向量空間，跨模態搜尋得先對齊再比對，維護三套管線；或把媒體外包給雲端搜尋 API，內部資料得出門。甜點區：手上有大量照片與影片要建成可搜尋庫的團隊（媒體、電商、監控、企業檔案），一句話找畫面、找兩秒鐘的關鍵片段；想在地端做跨模態 RAG、又不想付逐次查詢費的系統。誠實講定位：影片只看 16 幀短片段、不是長片理解；圖像分類 79.2、影片分類 57.0 並非全項第一，大模型在部分任務仍占優；基準皆 Mistral 自測，尚未獨立複現。
+  * **量化基準 (皆 Mistral 官方公布，模型卡基準表，尚未獨立複現)**：37 項基準、對照 13 個 4B 以下開源編碼器，另以 Qwen3-VL-Embedding-8B 為參考點：圖像檢索 80.2（同級第一）、影片檢索 64.0（同級第一）、圖像分類 79.2、影片分類 57.0；多語圖像檢索 XM3600（36 語）59.7 R@1，為 4B 以下最佳。架構：總參數 1.24B（視覺塔 409M、時空編碼器 50M、文字塔 783M），輸出 1,024 維 L2 正規化向量；單張 H100 或 H200 可部署。
+  * **資源**：[🤗 HF 模型卡 (mistralai/mistral-multimodal-embed-1B)](https://huggingface.co/mistralai/mistral-multimodal-embed-1B) | [📰 TestingCatalog 報導 (Mistral releases Clipstral)](https://www.testingcatalog.com/mistral-releases-clipstral-open-multimodal-embedding-model/) | [📰 Daily AI Brief 報導 (2026-11-30)](https://dailyaibrief.com/news/mistral-ai-releases-clipstral-multimodal-embedding-model-3lTsoH2z)
+  * **附註 (未獨立查證)**：窗口依據：Mistral 官方新聞頁標示 11 月 30 日 13:00（歐洲中部時間，台北 11 月 30 日 20:00）；Mistral AI 官方 X 公告為 11 月 30 日 16:08（歐洲中部時間，台北 11 月 30 日 23:08）。HF 倉庫建立日據次級索引為 11 月 18 日，窗口以 11 月 30 日公開發布為準。所有基準皆 Mistral 官方公布，尚未獨立複現；技術報告隨權重同步公開於 HF。本條目為 A 線，路由：Large-Language-Model.md 的 ## Embedding，MetaEncoder v1 條目之後。
 
 * **[Jina Embeddings V5 Omni](https://huggingface.co/jinaai/jina-embeddings-v5-omni-small)** `[2026-05]` 🔥
   * **核心優勢**：**打破模態孤島的全模態向量化霸主，真正實現圖、文、音、影「大一統」且完全相容舊有文字索引！** 創新採用凍結文字主幹、僅訓練 0.35% 輕量跨模態投影層的黑科技。它不僅單一模型就能原生支援四種模態的混合編碼（如：一句話+一張圖生成單一向量），更做到與前代 `v5-text` 逐位一致 (bit-identical)，讓老用戶升級時**完全免重建龐大的向量資料庫**。
