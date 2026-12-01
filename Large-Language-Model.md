@@ -35,6 +35,8 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Olmicro (Ai2：五個全開放小模型、275M 至 2.7B，混合 Gated DeltaNet 架構、64K 上下文、1,707 個中間檢查點全公開)](https://huggingface.co/blog/allenai/olmicro)** `[2026-11-30]` `[開源權重]` `[小模型]` `[混合架構]` `[Gated DeltaNet]` `[64K 上下文]` `[研究用基礎模型]` `[Apache 2.0]`
+>- **[DFly2 (騰訊混元：借目標模型稀疏 KV 快取的投機解碼草稿模型、0.85B、長上下文解碼最高 4.2 倍)](https://arxiv.org/abs/2611.34776)** `[2026-11-26]` `[開源權重]` `[投機解碼]` `[推論加速]` `[稀疏注意力]` `[Apache 2.0]` `[長上下文]`
 >- **[Sakana Namazu Small (Sakana AI：30B 推理模型、Nemotron 3 Nano 底座再訓練、25 項基準平均勝過 4 倍大的 Nemotron 3 Super、BrowseComp 73.5)](https://sakana.ai/namazu-small)** `[2026-11-25]` `[推理模型]` `[30B]` `[Nemotron 3 Nano]` `[長文理解]` `[BrowseComp 73.5]`
 >- **[Inkling 2 Mini (Thinking Machines：循環 Transformer 首次做成開源權重模型、24 層中間 12 層每 token 跑 3 遍、26.4B／3.4B 激活、約 20GB 筆電可跑、Apache 2.0)](https://thinkingmachines.ai/news/inkling-2-mini/)** `[2026-11-21]` `[開源權重]` `[循環Transformer]` `[Agentic Coding]` `[本地部署]` `[Apache 2.0]`
 >- **[Inkling 2 Small (Thinking Machines：594B MoE 旗艦、每 token 激活 17B、長程自主研究示範 4.5 小時、權重已以 Apache 2.0 釋出)](https://thinkingmachines.ai/news/inkling-2-small/)** `[2026-11-06]` 🔥 `[開源權重]` `[MoE]` `[長程Agent]` `[594B]` `[Apache 2.0]` `[Intelligence Index 31]`
@@ -43,8 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[SWE-2.1（Cognition：Kimi K3 純 RL 編碼模型、Terminal-Bench 4.1 翻倍至 50.0、ExploitBench 80.0、Devin 專用）](https://cognition.com/blog/swe-2-1)** `[2026-11-24]` 🔥 `[閉源]` `[編碼模型]` `[純強化學習]` `[Kimi K3]` `[Terminal-Bench 4.1 50.0]` `[Devin]`
 >- **[Anglian Water × Aiimi（英國水務 AI 加速器公布早期成果：控制室每人每天省約兩小時、污染事件一件大幅緩解、一件降到零衝擊）](https://itbrief.co.uk/story/anglian-water-ai-tools-cut-handover-time-pollution)** `[2026-11-24]` 🔥 `[企業落地]` `[水務]` `[控制室]` `[已上線]` `[污染防治]`
 >- **[Ling-3.2-air (InclusionAI／螞蟻集團：124B 原生多模態混合線性 MoE、每 token 只激活 5.5B、MIT 開源權重、辦公室 Agent 基準大躍進)](https://huggingface.co/inclusionAI/Ling-3.2-air)** `[2026-11-23]` `[開源權重]` `[多模態]` `[混合線性MoE]` `[企業Agent]` `[MIT]` `[AA智慧指數23]`
->- **[Xing4.1-Preview (中國電信：285B／17B 激活的 Agent 專用 MoE、Apache 2.0 開源權重、全程不用輝達晶片訓練)](https://huggingface.co/XingChen-AGI/Xing4.1-Preview)** `[2026-11-23]` `[開源權重]` `[Agent模型]` `[MoE]` `[百萬上下文]` `[Apache 2.0]` `[非輝達訓練]`
->- **[Sarvam-105B-1711 (Sarvam AI：105B MoE 新檢查點、10.3B 激活、65GB NVFP4 單張工作站顯卡可跑、Apache 2.0)](https://www.sarvam.ai/blogs/sarvam-105b-1711)** `[2026-11-22]` `[開源權重]` `[企業Agent]` `[印度語言]` `[NVFP4]` `[單卡部署]` `[Apache 2.0]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
@@ -248,6 +248,13 @@ Nemotron 提供專為企業客製化的極致推理效能。 透過 TensorRT-LLM
 > 概念說明請見：[避開 AI 代理 (AI Agents) 與 代理式人工智慧 (Agentic AI) 開發陷阱](https://deep-learning-101.github.io/agent)
 
 ### 🆕 新模型快訊：前沿開源權重模型
+
+* **[Olmicro (Ai2：五個全開放小模型、275M 至 2.7B，混合 Gated DeltaNet 架構、64K 上下文、1,707 個中間檢查點全公開)](https://huggingface.co/blog/allenai/olmicro)** `[2026-11-30]` `[開源權重]` `[小模型]` `[混合架構]` `[Gated DeltaNet]` `[64K 上下文]` `[研究用基礎模型]` `[Apache 2.0]`
+  * **核心優勢**：**Ai2 在 11 月 30 日推出的 Olmicro：五個全開放基礎語言模型（275M、450M、810M、1.4B、2.7B），同一套三階段配方、同一個混合架構，訓練資料、程式碼、評測結果與 1,707 個中間檢查點全部公開，是 2023 年 Pythia 之後的現代接班者。** 架構是 80% 循環式 Gated DeltaNet 層加 20% 全注意力層（4 比 1 交錯），且完全不用位置編碼；上下文長到 64K token，2.7B 在 65,536 token 下的上下文記憶體估計只要 1.55 GiB，約為同級全注意力模型的五分之一（7.50 GiB），也低於 SmolLM3 3B 的 4.50 GiB。官方數字：2.7B 在 OlmoBaseEval 平均 56.5，與 SmolLM3 3B 的 56.7 打平，但訓練 token 只要 5.27T、不到對方 11.2T 的一半；生成式問答群組 68.6 分，勝 SmolLM3 3B 的 67.8 與 Qwen2.5 3B 的 64.5。更值得注意的是後訓練潛力：只做 400 步強化學習、不先監督微調，2.7B 的 MATH-500 就從 37.4% 翻倍到 77.3%，AIME 2026 從 1.5% 升到 14.5%；監督微調後 AIME 2026 達 35%，逼近更大的 Qwen3.5 4B（38.9%）。最小的 275M 在一台 8 卡 NVIDIA B300 節點上約一天就能預訓練完。
+  * **解決痛點 / 推薦場景**：**解決了「想研究模型怎麼學會能力，手邊卻沒有現代小模型可拆可重跑」的痛點。** 舊方法：Pythia 是 2023 年的套件，最大模型 MMLU 接近隨機猜測、上下文只有 2,048 token，拿它研究今天的模型等於拿舊地圖走新路。甜點區：學術實驗室與獨立研究者想在消費級硬體上研究能力湧現、比較訓練方法、或從同一檢查點分叉做後訓練實驗；想低成本驗證訓練配方再放大到大模型的團隊。誠實講定位：五個全是基礎模型、沒有指令微調版，對話要自己接後訓練；數學與程式仍落後同級專攻數理的基礎模型，強項是閱讀理解與問答，不是全能榜首。
+  * **量化基準 (皆 Ai2 官方公布，HF 部落格與技術報告，尚未獨立複現)**：OlmoBaseEval（37 個開源基礎模型對照）：Olmicro 2.7B 平均 56.5（SmolLM3 3B 56.7、Qwen2.5 3B 未列平均）；生成式問答群組 68.6（SmolLM3 3B 67.8、Qwen2.5 3B 64.5）；長上下文 32,768 token：HELMET 與 RULER 勝多數同級模型。上下文記憶體（65,536 token）：Olmicro 2.7B 1.55 GiB（全注意力同級模型 7.50 GiB、SmolLM3 3B 4.50 GiB、Llama 3.2 3B 7.00 GiB）。後訓練：400 步 RL 後 MATH-500 37.4%→77.3%、AIME 2026 1.5%→14.5%（2.7B）；SFT 後 AIME 2026 35%（Qwen3.5 4B 38.9%）。訓練量：2.7B 全三階段 5.27T token（預訓練 5.07T、中期訓練 100B、長上下文擴展 100B）；五檔合計 1,707 個檢查點，每 1,000 步存一個、附優化器狀態可續訓。架構：2.7B 為 30 層（24 層 Gated DeltaNet 加 6 層全注意力）、隱藏層 1,536 維、上下文 65,536 token。
+  * **資源**：[📝 HF 官方部落格 (Introducing Olmicro)](https://huggingface.co/blog/allenai/olmicro) | [🤗 HF 模型卡 (allenai/olmicro-2.7b-base)](https://huggingface.co/allenai/olmicro-2.7b-base) | [🐙 GitHub 訓練程式碼 (allenai/olmicro)](https://github.com/allenai/olmicro) | [📄 技術報告 (allenai.org/papers/olmicro)](https://allenai.org/papers/olmicro)
+  * **附註 (未獨立查證)**：窗口依據：HF 官方部落格戳記 2026-11-30T16:17:39Z，換算台北時間 12 月 1 日 00:17，邊界計入（比照 #62 SOV-Transcribe-1 的 00:43 邊界計入）；AllenAI 研究頁標示 2026 年 11 月 30 日。授權：模型卡標示 Apache 2.0，但 Ai2 註明「依 Ai2 負責任使用指南，供研究與教育用途」，商用前請以模型卡與指南為準。所有基準皆 Ai2 官方公布，尚未獨立複現；vLLM 尚無原生支援，須裝倉庫內的插件；Transformers 須 5.12 以上版本加 flash-linear-attention 0.5.2，否則退回較慢的 PyTorch 路徑。本條目為 A 線，路由：Large-Language-Model.md 的 H3「新模型快訊：前沿開源權重模型」首項（Mellum2.1 Instruct 條目之前）。
 
 * **[Sakana Namazu Small (Sakana AI：30B 推理模型、Nemotron 3 Nano 底座再訓練、25 項基準平均勝過 4 倍大的 Nemotron 3 Super、BrowseComp 73.5)](https://sakana.ai/namazu-small)** `[2026-11-25]` `[推理模型]` `[30B]` `[Nemotron 3 Nano]` `[長文理解]` `[BrowseComp 73.5]`
   * **核心優勢**：**Sakana AI 在 11 月 25 日發表的 30B 推理模型：拿 NVIDIA 開源的 Nemotron 3 Nano 預訓練底座 (30B-A3B)，從持續預訓練到後訓練全部自己重做，鎖定日常對話、網頁搜尋研究與長文讀解三種工作。** 官方用 25 項基準對照同尺寸的 Nemotron 3 Nano 與約 4 倍大的 Nemotron 3 Super (120B-A12B)，平均分三者最高；網頁搜尋與長文憑證回答是強項：BrowseComp 73.5 (Nano 29.3、Super 36.1)、LLM-jp LongBench 86.0 (67.0、60.0)、LongBench-Cite 80.2 (67.4、68.3)、FaithEval 78.3 (51.2、59.1)、TMG-CQA 75.8 (51.4、54.4)。研發獲日本經產省與 NEDO 的 GENIAC 計畫支援。
@@ -1108,6 +1115,15 @@ Google 的 NotebookLM 改變了我們與長篇文獻互動的方式，但「資�
   * **附註**：GitHub 實查 135,092 stars、25,626 forks (2026-11-15)，MIT 授權；專案現由 Hugging Face 的 ggml-org 團隊維護。發布錨點為 GitHub tag 台北 11 月 13 日 18:20、HF 部落格台北 11 月 13 日 22:05，前日班次以 repo 建立時間掃描未撈到版本發布，本日補登。
 
 ---
+
+### ⚡ 推論加速與投機解碼 (Inference Acceleration & Speculative Decoding)
+
+* **[DFly2 (騰訊混元：借目標模型稀疏 KV 快取的投機解碼草稿模型、0.85B、長上下文解碼最高 4.2 倍)](https://arxiv.org/abs/2611.34776)** `[2026-11-26]` `[開源權重]` `[投機解碼]` `[推論加速]` `[稀疏注意力]` `[Apache 2.0]` `[長上下文]`
+  * **核心優勢**：**騰訊混元 AI Infra 團隊開源的投機解碼草稿模型 DFly2，專為原生稀疏注意力大模型設計：只有 0.85B 參數，不建自己的 KV 快取，直接共用目標模型已算好的稀疏 KV 快取與注意力索引選擇，每個草稿 token 最多只看約 2,000 個位置，上下文再長注意力成本也不膨脹，連預填步驟都省掉。** 做法是 KV Share 加 Index Share：三層 MoE 草稿層各自配對目標模型的一層稀疏注意力層，沿用該層已選定的位置；預填到解碼的轉移只多傳一個末層隱藏狀態。官方數字：通用任務平均每步接受 3.96 個 token，勝過 DSpark 的 3.81 與 DFlash 的 3.58；長上下文與 Agent 任務為 4.11，對照 DSpark 3.20、DFlash 3.16；DeepSeek-V4.1-Flash 上長上下文解碼快 2.87 倍、端到端快 2.11 倍，Agent 任務解碼快 3.10 倍、端到端快 1.50 倍，生成速度峰值最高 4.2 倍。隨附 Hy4 Flash、DeepSeek-V4.1-Flash、GLM-5.3-Flash 三款目標模型的草稿權重，訓練程式碼併入 AngelSpec 框架。
+  * **解決痛點 / 推薦場景**：**解決了「稀疏注意力模型省了記憶體、推論加速卻跟不上：傳統草稿模型要自建 KV 快取，長上下文下快取與預填成本把加速吃掉」的痛點。** 舊方法：投機解碼的草稿模型各自維護 KV 快取，百萬上下文場景下快取記憶體與預填延遲隨長度膨脹，加速效益打折。甜點區：正在用 Hy4 Flash、DeepSeek-V4.1-Flash 或 GLM-5.3-Flash 跑長上下文與 Agent 任務的部署團隊，想在不改輸出內容的前提下壓解碼延遲；以及想自己為稀疏模型訓草稿模型的研究者，AngelSpec 提供混合線上線下訓練模式與 DFly-OPD 輕量線上蒸餾。提醒：4.2 倍是生成速度峰值，端到端加速明顯較低，評估請以端到端數字為準；vLLM 的 DFly2 支援仍在進行中，SGLang 已有 DFLY 演算法。
+  * **量化基準 (皆騰訊官方公布，尚未獨立複現；跨家數字宜打折看)**：平均接受長度 (貪心解碼、併發為一)：通用任務 (GSM8K、MATH-500、AIME25、MBPP、HumanEval、LiveCodeBench、MT-Bench) 3.96，對照 DSpark 3.81、DFlash 3.58；長上下文與 Agent 任務 4.11，對照 DSpark 3.20、DFlash 3.16。加速比 (NVIDIA H20、單 TP8 實例)：DeepSeek-V4.1-Flash 長上下文解碼 2.87 倍、端到端 2.11 倍；Agent 任務解碼 3.10 倍、端到端 1.50 倍；生成速度峰值最高 4.2 倍 (長上下文與 Agent 任務)。訓練語料 DFly-SFT：989,861 段對話、74.2 億 token，橫跨十個能力領域。規模：草稿模型 0.85B 參數 (三層 MoE，每層 128 個路由專家)，目標模型 Hy4 Flash 為 220B 總參、約 12B 激活、百萬上下文。
+  * **資源**：[📄 論文《DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity》(arXiv:2611.34776)](https://arxiv.org/abs/2611.34776) | [🐙 GitHub (tencent/AngelSpec，訓練框架)](https://github.com/tencent/AngelSpec) | [📰 MarkTechPost 報導 (2026-11-27)](https://www.marktechpost.com/2026/11/26/tencent-dfly2-speculative-decoding-sparse-models/) | [📰 i10x 實測整理 (2026-11-27)](https://i10x.ai/news/tencent-dfly2-speculative-decoding-drafter-sparse-kv-cache-end-to-end-speedup)
+  * **附註 (未獨立查證)**：窗口依據：arXiv 論文發表於 2026-11-25T17:37:49Z (台北 11 月 26 日 01:37)，草稿權重於 11 月 26 日上架、媒體集中報導於 11 月 26 至 27 日，前兩班次漏收，本日補登。授權注意：草稿模型權重為 Apache 2.0，目標模型 Hy4 Flash 本身採騰訊 Hy License，兩者授權不同，商用前請分開確認；程式碼倉庫 AngelSpec 為 Apache 2.0。vLLM 的 DFly2 支援依模型卡標示仍在進行中，部署前請確認版本。所有加速與接受長度數字皆騰訊官方自報 (貪心解碼、併發為一、H20 單機)，尚未獨立複現。
 
 ## World Models
 **🌍 World Models (世界模型)**
