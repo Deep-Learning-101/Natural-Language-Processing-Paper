@@ -35,6 +35,7 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Plato's Key (史丹佛 Hazy Research：一個旋轉加一個縮放，讓不同 LLM 直接互借事實記憶)](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)** `[2026-11]` 🔥 `[表徵對齊]` `[柏拉圖表徵假說]` `[跨模型知識遷移]` `[可解釋性]`
 >- **[Amazon Ergo 1.0 (Amazon：1.1T MoE 開源權重旗艦、每 token 只激活 55B、百萬上下文、AA 智慧指數 38 為美國開源第一)](https://huggingface.co/Amazon-FMR/Ergo)** `[2026-12-01]` `[開源權重]` `[MoE]` `[1.1T]` `[編碼模型]` `[Agent 推理]` `[1M 上下文]` `[Amazon Ergo 授權]`
 >- **[StepFun Step 5 (StepFun：600B／27B 旗艦正式版、AA 智慧指數 40、每任務成本降 36%，權重未出)](https://stepfun.com/step-5)** `[2026-12-01]` `[閉源API]` `[旗艦模型]` `[MoE]` `[600B]` `[Agent]` `[1M 上下文]`
 >- **[Nokia × NVIDIA × T-Mobile AI-RAN (洛杉磯體育場實地試點：同一張商用 5G 網路同時跑通訊與 Physical AI，機器人回應快近一倍)](https://www.globenewswire.com/news-release/2026/12/01/3412670/0/en/nokia-and-nvidia-validate-ai-ran-for-real-world-physical-ai-applications-with-t-mobile.html)** `[2026-12-01]` `[企業落地]` `[AI-RAN]` `[Physical AI]` `[邊緣運算]` `[試點]` `[5G]`
@@ -44,7 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[DFly2 (騰訊混元：借目標模型稀疏 KV 快取的投機解碼草稿模型、0.85B、長上下文解碼最高 4.2 倍)](https://arxiv.org/abs/2611.34776)** `[2026-11-26]` `[開源權重]` `[投機解碼]` `[推論加速]` `[稀疏注意力]` `[Apache 2.0]` `[長上下文]`
 >- **[Sakana Namazu Small (Sakana AI：30B 推理模型、Nemotron 3 Nano 底座再訓練、25 項基準平均勝過 4 倍大的 Nemotron 3 Super、BrowseComp 73.5)](https://sakana.ai/namazu-small)** `[2026-11-25]` `[推理模型]` `[30B]` `[Nemotron 3 Nano]` `[長文理解]` `[BrowseComp 73.5]`
 >- **[Inkling 2 Mini (Thinking Machines：循環 Transformer 首次做成開源權重模型、24 層中間 12 層每 token 跑 3 遍、26.4B／3.4B 激活、約 20GB 筆電可跑、Apache 2.0)](https://thinkingmachines.ai/news/inkling-2-mini/)** `[2026-11-21]` `[開源權重]` `[循環Transformer]` `[Agentic Coding]` `[本地部署]` `[Apache 2.0]`
->- **[Inkling 2 Small (Thinking Machines：594B MoE 旗艦、每 token 激活 17B、長程自主研究示範 4.5 小時、權重已以 Apache 2.0 釋出)](https://thinkingmachines.ai/news/inkling-2-small/)** `[2026-11-06]` 🔥 `[開源權重]` `[MoE]` `[長程Agent]` `[594B]` `[Apache 2.0]` `[Intelligence Index 31]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
@@ -1247,6 +1247,18 @@ SLM 是實現數據絕對隱私與端側斷網運行的首選。 在 8GB 記憶�
 
 ## LLM
 **🏛️ Large Language Models (大型語言模型)**
+
+* **[Plato's Key (史丹佛 Hazy Research：一個旋轉加一個縮放，讓不同 LLM 直接互借事實記憶)](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)** `[2026-11]` 🔥 `[表徵對齊]` `[柏拉圖表徵假說]` `[跨模型知識遷移]` `[可解釋性]`
+  * **核心優勢**：**不用梯度、不用重訓、不用改任何權重：只用不到 5,000 條兩個模型都答得對的常識，以正交 Procrustes 旋轉加一個全域縮放 (閉式解、一次 SVD 算完)，就能把來源模型在主語最後一個 token 的中層隱藏狀態 (事實回憶的檢索鍵) 換算進接收模型的座標系直接替換，接收模型會用自己的權重回答出來源模型的事實。** 例如把「法國」的鍵旋轉後塞進「德國」的位置，答案從柏林翻成巴黎。更複雜的映射 (ridge 迴歸、訓練 MLP) 很少更好，顯示模型間的幾何關係近乎剛性線性。
+  * **解決痛點 / 推薦場景**：**給「模型知識綁死在單一模型裡」開了一條新路：跨模型知識移植、潛空間直接通訊 (Neuralese)、向量資料庫換 embedding 模型免整庫重編碼，都有了可計算的起點。** 同時給了一個反直覺的選層教訓：表徵「長得像」不等於「能互換」，按幾何相似度挑層遷移幾乎全滅，必須按實際遷移效果挑層。
+  * **量化基準 (皆實驗室部落格自報，非同儕審查論文)**：12 個基礎模型、8 個家族 (Llama、Mistral、Falcon、Granite、DeepSeek、GLM、Qwen、Gemma)、1.5B 至 27B、20 組配對、8,800 條事實 (16 種關係)：遷移準確率中位數 41% (區間 34 至 46%)，同模型自換上限 55%，保留率中位數 73% (跨家族 75%、同家族 69%)，隨機或打亂旋轉等對照組最高僅 2.2%。按 mKNN 相似度選層的中位數僅 4.5%，約為按遷移效果選層的十分之一 (遷移高峰在 22 至 38% 深度，相似度高峰在前 5%)。鏈式映射 (A 到 B 到 C、不實際執行 B) 保留直接映射的 99% (47 條鏈)；每模型只留 256 個主成分仍保留全維度的 74%。暗記憶實驗：2,600 條答錯中 1,463 條經檢核確認其實有學到，注入旋轉鍵後喚醒 267 條 (18%)，對照組最高 1.1%。
+  * **獨立復現與衍生**：開發者 Sergei Parfenov 以四核 CPU 在三個較小模型 (360M 至 1.5B) 重跑配方，895 次替換成功 303 次 (自換 358 次)，核心效果在小模型上大致成立，按相似度選層同樣幾乎全滅 (僅 15 次)。Jina AI 創辦人肖涵的 Embedding Compatibility Adapters (Apache-2.0) 把同一套旋轉對齊搬到 embedding 空間：8 個模型、56 組有向配對可經共享樞紐收斂，5,000 條校準文本在 CPU 上 0.34 秒擬合完成，100 萬個已存向量轉換僅需 10.5 秒，換 embedding 模型不必整庫重編碼。
+  * **資源**：[🌐 Hazy Research 原文](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) | [📄 柏拉圖表徵假說 (arXiv:2405.07987)](https://arxiv.org/abs/2405.07987) | [📄 Balestriero 與 LeCun 的 JEPA 證明 (arXiv:2610.39302)](https://arxiv.org/abs/2610.39302) | [🐙 Embedding Compatibility Adapters](https://github.com/hanxiao/embedding-compatibility-adapters) | [📝 Parfenov 獨立復現](https://dev.to/p0rt/two-llms-can-trade-a-fact-with-one-rotation-where-they-look-most-alike-they-almost-never-do-43e7)
+  * **查證狀態**：本研究目前僅為實驗室部落格文章，未經同儕審查；截至 2026-11-27，作者未釋出論文、程式碼與資料集，官方數字無法由其材料獨立重跑，目前僅有一例社群小規模復現。實驗範圍限於基礎模型與單跳事實回憶 (首都、作者等關係)，數學推理、程式碼生成與多跳推理是否同樣存在共享結構尚未驗證。理論面已有 Balestriero 與 LeCun 2026 年 10 月的論文為 JEPA 架構證明獨立訓練的編碼器學到同一表徵、至多差一個旋轉，且好視角所需樣本量為下一詞預測的四十二分之一。整理文所述的兩個衍生工作 Plato's Link (潛空間通訊) 與 Plato's Imprint (權重知識移植) 及其數字，截至 2026-12-02 查無公開一手出處，本條目未採用其數字。
+
+-
+
+---
 
 ### 🌟 2026 主流大語言模型 (LLM) 推薦與比較指南
 
