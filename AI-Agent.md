@@ -12,7 +12,7 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 # 🧩 AI Agent 開發完整指南：開源框架、開發工具、MCP 生態與企業落地案例
 
-> **編者按：** 本頁原為 [LLM 大型語言模型](https://deep-learning-101.github.io/Large-Language-Model) 頁的 AI Agent 與開發工具兩節，因內容持續增長，於 2026 年 12 月獨立成頁。本頁聚焦「拿模型來做事」：Agent 框架、工具協議與企業落地；模型本體、排行榜與選型請見 [LLM 頁](https://deep-learning-101.github.io/Large-Language-Model)。
+> **編者按：** 本頁原為 [LLM 大型語言模型](https://deep-learning-101.github.io/Large-Language-Model) 頁的 AI Agent 與開發工具兩節，因內容持續增長，於 2026 年 12 月 6 日獨立成頁。本頁聚焦「拿模型來做事」：Agent 框架、工具協議與企業落地；模型本體、排行榜與選型請見 [LLM 頁](https://deep-learning-101.github.io/Large-Language-Model)。
 
 ### **文章目錄**
 - [🧩 AI Agent 開源框架](#ai-agent)
