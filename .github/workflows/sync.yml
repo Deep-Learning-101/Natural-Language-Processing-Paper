@@ -6,6 +6,7 @@ on:
     paths:
       - 'README.md'
       - 'Large-Language-Model.md'
+      - 'AI-Agent.md'
       - '_includes/ai-share.html'
       - '**/images/**'
       - 'DeepKE/**'
@@ -55,6 +56,11 @@ jobs:
             echo "Syncing LLM Core..."
             [ -f "Large-Language-Model.md" ] && cp Large-Language-Model.md ../main-repo/Large-Language-Model.md
           fi
+          
+          if echo "$CHANGED_FILES" | grep -q "AI-Agent.md"; then
+            echo "Syncing AI-Agent..."
+            [ -f "AI-Agent.md" ] && cp AI-Agent.md ../main-repo/AI-Agent.md
+          fi          
           
           if echo "$CHANGED_FILES" | grep -q "_includes/ai-share.html"; then
             echo "Syncing _includes (ai-share.html)..."
