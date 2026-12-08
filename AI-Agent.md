@@ -25,6 +25,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 ### 🆕 新模型快訊：前沿開源權重模型
 
+<a id="upd-ling-3.2-flash"></a>
+* **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://huggingface.co/inclusionAI/Ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
+  * **核心優勢**：**螞蟻集團 InclusionAI 在 12 月 7 日釋出 Ling-3.2-flash 開源權重：560B 總參數、每 token 只激活 25B 的原生多模態混合線性 MoE，文字、圖像、影片皆原生輸入，MIT 授權。** 模型本體 11 月 5 日已上線聊天與 API，權重一直未公開，本次是權重落地：72 層架構，63 層 Kimi Delta Attention 線性注意力加 9 層多頭潛在注意力，512 個路由專家加 1 個共享專家；FP8 權重 574.66GB、54 個檔案，vLLM 與 SGLang 首日支援。官方數字：DeepSWE 72.1%、Terminal-Bench-Science 0.1 19.1%、OmniDocBench 1.5 92.1、GDP.pdf 全過率 24.8%、AA-Briefcase v1.1 Elo 1534、Artificial Analysis 智慧指數 33。
+  * **解決痛點 / 推薦場景**：**解決了「最強的中國開源多模態旗艦一直鎖在 API 後面，資料不能出境的企業想自架卻無從下手」的痛點。** 舊方法：走 API 要把文件與程式碼送到境外服務；或退用小一號的 Ling-3.2-air（124B／5.5B 激活），辦公室長任務能力掉一截。甜點區：文件推理、試算表與 PDF 工作流、終端機操作型 Agent、需要自架 500B 級多模態模型的團隊。誠實講定位：自架門檻極高，官方建議 8 張 141GB 顯卡（H200 或 H20-3e）或 4 張 Blackwell B300／GB300，8 張 H100 僅能啟動、長上下文多使用者會吃緊；多數團隊仍應先走託管 API。
+  * **量化基準 (皆 inclusionAI 官方公布，尚未獨立複現)**：DeepSWE 72.1%（前代 Ling-3.1-flash-1019 59.7%）；Terminal-Bench-Science 0.1 19.1%（前代 4.3%）；OmniDocBench 1.5 92.1；GDP.pdf 全過率 24.8%（前代 12.6%）；AA-Briefcase v1.1 Elo 1534（GLM-5.3-Flash 最高努力 1448）；Artificial Analysis 智慧指數 v5.0.2 33 分（前代 30）。架構：560B 總參數、25B 激活、72 層（63 層 KDA＋9 層 MLA）、512 路由專家＋1 個共享專家、FP8 574.66GB、54 檔；託管價 OpenRouter 每百萬 token 輸入 0.30 美元、輸出 0.90 美元。
+  * **資源**：[🤗 HF 模型卡 (inclusionAI/Ling-3.2-flash)](https://huggingface.co/inclusionAI/Ling-3.2-flash) | [📊 i10x 權重、硬體與價格解析](https://i10x.ai/news/ling-3-2-flash-open-weights-mit-hardware-price) | [📖 SGLang 部署食譜](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash)
+  * **查證狀態**：HF 倉庫建立 2026-12-07T02:55:30Z，換算台北 12 月 7 日 10:55，落在窗口內；Ant Ling 同日於 X 發布權重釋出。模型本體 11 月 5 日已 API 上線，本次事件為權重釋出（距 API 首發 32 天）。所有基準皆 inclusionAI 官方公布，尚未獨立複現；1M 上下文為 YaRN 係數 4 外推，檢查點原生設定為 262,144 token，超過 262K 的品質官方未另行公布；思考預設開啟、多 token 預測權重預設關閉。授權注意：倉庫 metadata 標 MIT，但 12 月 7 日查核時倉庫內無 LICENSE 檔案（請求回 404），MIT 要求保留著作權聲明，取用前請自行存檔當時模型卡版本。OpenRouter 託管版目前僅支援文字與圖像輸入、上限 262,144 token，影片與完整 1M 上下文須自行部署。
+
 <a id="upd-qwen4-35b-a3b"></a>
 * **[Qwen4-35B-A3B (阿里巴巴：Qwen4 世代首個開源權重模型、原生多模態 MoE、百萬上下文、Apache 2.0)](https://huggingface.co/Qwen/Qwen4-35B-A3B)** `[2026-12-04]` `[開源權重]` `[Apache 2.0]` `[多模態]` `[MoE]` `[1M 上下文]` `[Qwen4]`
   * **核心優勢**：**阿里巴巴 Qwen 團隊在 12 月 4 日推出的 Qwen4-35B-A3B：Qwen4 世代第一個開源權重模型，原生多模態混合專家架構，文字、圖像、影片都能直接吃，100 萬 token 上下文，Apache 2.0 授權。** 主網路約 35B 參數、每 token 只激活約 3.8B，另有約 20.5B 的逐層 n-gram 嵌入表，總計約 56B；40 層混合設計，每四層三層 Gated DeltaNet 線性注意力加一層 Qwen 稀疏注意力，KV 快取佔用大幅壓低。Hugging Face 首日即支援 transformers、llama.cpp、vLLM、SGLang、MLX，BF16、FP8、GGUF 量化版齊發；Qwen Cloud API 每百萬輸入 0.06 美元、輸出 0.36 美元。
