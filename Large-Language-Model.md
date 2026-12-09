@@ -35,6 +35,7 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[NVIDIA NeurIPS 2026 開放模型統整：Nemotron-Cascade 奪最佳論文獎、14B 推理模型勝 671B 教師模型](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-neurips2026-cascade)** `[2026-12-08]` `[開源權重]` `[NeurIPS 2026]` `[最佳論文]` `[推理模型]` `[14B]` `[NVIDIA Open Model License]`
 >- **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
 >- **[Uno-Plus (MBZUAI IFM：K2-Horizon 專用投機解碼轉接器、整塊 token 一次起草、單流最高 2.4 倍、輸出與原模型完全一致)](https://deep-learning-101.github.io/AI-Agent#upd-uno-plus)** `[2026-12-06]` `[推論加速]` `[投機解碼]` `[K2-Horizon]` `[SGLang]` `[MIT]` `[無損加速]`
 >- **[NVIDIA NIM 調校 (NVIDIA：不換模型只調執行期設定、開源模型每 GPU 吞吐最高約 2 倍、37 模型幾何平均 1.39 倍)](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-nim-tuning)** `[2026-12-04]` `[推論加速]` `[NIM]` `[vLLM]` `[投機解碼]` `[KV 快取]` `[基準報告]`
@@ -44,7 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[MedGemma 2 (Google：Gemma 4 底座的開放醫療模型、原生醫療工具呼叫、26B MoE 加 E4B 雙尺寸)](#upd-medgemma-2)** `[2026-12-04]` `[開放模型]` `[醫療 AI]` `[工具呼叫]` `[Gemma 4]` `[MoE]`
 >- **[FLUNG-8B (Black Forest Labs：FLUX 團隊首個語言模型、流程匹配寫文章、128 token 整塊並行精修)](https://deep-learning-101.github.io/AI-Agent#upd-flung-8b)** `[2026-12-04]` `[開源權重]` `[流程匹配]` `[非自迴歸]` `[語言模型]` `[CC BY-NC]`
 >- **[Plato's Key (史丹佛 Hazy Research：一個旋轉加一個縮放，讓不同 LLM 直接互借事實記憶)](#upd-platos-key)** `[2026-11]` 🔥 `[表徵對齊]` `[柏拉圖表徵假說]` `[跨模型知識遷移]` `[可解釋性]`
->- **[Amazon Ergo 1.0 (Amazon：1.1T MoE 開源權重旗艦、每 token 只激活 55B、百萬上下文、AA 智慧指數 38 為美國開源第一)](https://deep-learning-101.github.io/AI-Agent#upd-amazon-ergo)** `[2026-12-01]` `[開源權重]` `[MoE]` `[1.1T]` `[編碼模型]` `[Agent 推理]` `[1M 上下文]` `[Amazon Ergo 授權]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---

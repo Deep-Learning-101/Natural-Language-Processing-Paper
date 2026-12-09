@@ -25,6 +25,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 ### 🆕 新模型快訊：前沿開源權重模型
 
+<a id="upd-nvidia-neurips2026-cascade"></a>
+* **[NVIDIA NeurIPS 2026 開放模型統整：Nemotron-Cascade 奪最佳論文獎、14B 推理模型勝 671B 教師模型](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking)** `[2026-12-08]` `[開源權重]` `[NeurIPS 2026]` `[最佳論文]` `[推理模型]` `[14B]` `[NVIDIA Open Model License]`
+  * **核心優勢**：**NVIDIA 在 NeurIPS 2026 官方部落格統整開放模型陣容，領頭的是拿下大會主軌最佳論文獎的 Nemotron-Cascade：14B 推理模型家族以「逐域序貫 RL」訓練，一個領域一個領域接著練，而非全部混在一起。** 14B 思考版在程式基準上勝過 671B 的教師模型 DeepSeek-R1-0528，2025 年國際資訊奧林匹亞題目達到銀牌水準。模型與訓練資料皆在 Hugging Face 公開；同篇另有首次現場展示的 Nemotron-Labs-Sigma (8B 區塊式非自回歸生成)、機器人導航 Alpamayo 2 Edge、全球大氣模擬 STRATA、NeMo User Sim 等開放資源。
+  * **解決痛點 / 推薦場景**：**解決了「多領域一起混著練，調參困難、後學的領域常把先學的技能洗掉」的痛點。** 舊方法：全部領域混在單一訓練流程裡，調參困難、災難性遺忘難控；或直接用 671B 教師模型，部署成本高。甜點區：想在 14B 規模拿到旗艦級程式推理能力的團隊、研究序貫 RL 訓練配方的人；Cascade 的訓練流程 (多段 SFT 後接 RLHF、指令 RL、數學 RL、程式 RL、軟體工程 RL) 與評估程式碼一併公開，可直接複現驗證。
+  * **量化基準 (皆 NVIDIA 官方公布，尚未獨立複現)**：LiveCodeBench Pass@1 (64K 生成、溫度 0.6)：v5 77.5 (DeepSeek-R1-0528 74.8、Qwen3-14B 65.2)、v6 74.6 (教師 73.3)、Pro Easy 68.9 (教師 63.9)、Pro Medium 10.5 (教師 7.0)；AIME 2024 89.7、AIME 2025 83.3；MMLU 85.1；IOI 2025 銀牌水準。架構：Qwen3-14B Base 後訓練，僅思考模式；上下文建議 YaRN 外推至 64K (SWE 任務 90K)。
+  * **資源**：[🤗 HF 模型卡 (nvidia/Nemotron-Cascade-14B-Thinking)](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking) | [📰 alfw.ai 報導 (Cascade 最佳論文獎、一年舊權重)](https://alfw.ai/article/nvidia-nemotron-cascade-best-paper-year-old/) | [📰 Crypto Briefing 報導 (NeurIPS 2026 開放模型)](https://cryptobriefing.com/nvidia-open-models-neurips-2026/)
+  * **查證狀態**：事件本身落在窗口內：NVIDIA 官方部落格發表於 2026-12-07T22:09:17Z，換算台北 12 月 8 日 06:09；NeurIPS 2026 最佳論文獎於同篇宣布。但務必分清：Cascade 權重並非新發布，HF 模型卡明載 Release Date Dec 08, 2025，距今整整一年；本次事件是論文獲獎加官方統整，不是新模型上線。Alpamayo 2 Edge 權重為 2026 年 11 月 10 日、STRATA 論文為 2026 年 6 月、GR00T 2 權重尚未釋出，同篇其他模型亦非當日新品。所有基準皆 NVIDIA 官方公布，尚未獨立複現；授權為 NVIDIA Open Model License，商用條件以授權全文為準。
+
 <a id="upd-ling-3.2-flash"></a>
 * **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://huggingface.co/inclusionAI/Ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
   * **核心優勢**：**螞蟻集團 InclusionAI 在 12 月 7 日釋出 Ling-3.2-flash 開源權重：560B 總參數、每 token 只激活 25B 的原生多模態混合線性 MoE，文字、圖像、影片皆原生輸入，MIT 授權。** 模型本體 11 月 5 日已上線聊天與 API，權重一直未公開，本次是權重落地：72 層架構，63 層 Kimi Delta Attention 線性注意力加 9 層多頭潛在注意力，512 個路由專家加 1 個共享專家；FP8 權重 574.66GB、54 個檔案，vLLM 與 SGLang 首日支援。官方數字：DeepSWE 72.1%、Terminal-Bench-Science 0.1 19.1%、OmniDocBench 1.5 92.1、GDP.pdf 全過率 24.8%、AA-Briefcase v1.1 Elo 1534、Artificial Analysis 智慧指數 33。
