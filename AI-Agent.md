@@ -25,6 +25,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 ### 🆕 新模型快訊：前沿開源權重模型
 
+<a id="upd-clef-2"></a>
+* **[Clef 2 (Cloudflare：Qwen4-35B-A3B 底座的決策模型，一次讀文字、JSON 與最多 32 張影像，約 100 毫秒回型別化機率，Apache 2.0)](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/)** `[2026-12-11]` `[開源權重]` `[Apache-2.0]` `[決策模型]` `[AI-Agent]` `[多模態]`
+  * **核心優勢**：**Cloudflare 在 12 月 11 日釋出第二代決策模型 Clef 2：不生成文字，而是讀入狀態與一組型別化問題，一次回傳每個允許答案的機率。** 底座換成 Qwen4 MoE (Qwen4-35B-A3B)，讀文字、JSON 與影像，單次請求最多 32 張影像 (前代 4 張)；典型請求約 100 毫秒回應，長輸入比前代快最多 2.7 倍。Workers AI 託管價不變：每百萬輸入 token 0.24 美元、輸出不收費；權重同步以 Apache 2.0 放上 Hugging Face，可自架。不收音訊與影片，該場景官方指向 Clef-omni。
+  * **解決痛點 / 推薦場景**：**解決了「Agent 流程裡大量判斷其實不需要生成文字：要不要呼叫工具、這封信是不是釣魚、這張單屬於哪一類，用旗艦 LLM 逐 token 生成又慢又貴、輸出格式還要另外驗證」的痛點。** 舊方法：拿生成模型做分類與路由，延遲以秒計、成本隨輸出長度漲，答案還可能不合格式。甜點區：Agent 路由與工具觸發、內容審核、釣魚與風險分類、結構化表單判斷；想在生成模型前面加一層便宜快速決策層的團隊。
+  * **量化基準 (皆 Cloudflare 官方公布，尚未獨立複現)**：官方短名單上全勝 Jev 1.14，多數勝 Perplexity Decider v1.3、Liquid d1.3-ultra 與 Baseten Bison 1：BFCL 99.4、When2Call 96.7 (前代 72.5)、PhishNChips 釣魚分類 99.8 (前代 79.4)、MMLU-Pro 91.0 (前代 66.0)、MuSR 94.9。短板同表可見：ToolRet 工具檢索 65.3，低於前代 69.1 與 Bison 1 的 72.9，大型工具目錄檢索不是它的強項。
+  * **資源**：[📰 Cloudflare 官方 changelog (2026-12-11)](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/) | [🤗 HF 權重 (Cloudflare/clef-2)](https://huggingface.co/Cloudflare/clef-2)
+  * **查證狀態**：官方 changelog 發表日 2026-12-11，HF 權重倉庫最後修改 2026-12-11T06:42:07Z，換算台北 12 月 11 日 14:42，落在窗口內。基準為 Cloudflare 自家短名單評測，對手數字取自各家公布口徑，尚未獨立複現；價格為 Workers AI 託管價，自架成本另計。授權 Apache 2.0 (官方 changelog 與 HF 倉庫明示)。
+
 <a id="upd-nvidia-neurips2026-cascade"></a>
 * **[NVIDIA NeurIPS 2026 開放模型統整：Nemotron-Cascade 奪最佳論文獎、14B 推理模型勝 671B 教師模型](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking)** `[2026-12-08]` `[開源權重]` `[NeurIPS 2026]` `[最佳論文]` `[推理模型]` `[14B]` `[NVIDIA Open Model License]`
   * **核心優勢**：**NVIDIA 在 NeurIPS 2026 官方部落格統整開放模型陣容，領頭的是拿下大會主軌最佳論文獎的 Nemotron-Cascade：14B 推理模型家族以「逐域序貫 RL」訓練，一個領域一個領域接著練，而非全部混在一起。** 14B 思考版在程式基準上勝過 671B 的教師模型 DeepSeek-R1-0528，2025 年國際資訊奧林匹亞題目達到銀牌水準。模型與訓練資料皆在 Hugging Face 公開；同篇另有首次現場展示的 Nemotron-Labs-Sigma (8B 區塊式非自回歸生成)、機器人導航 Alpamayo 2 Edge、全球大氣模擬 STRATA、NeMo User Sim 等開放資源。
@@ -115,6 +123,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
   * **查證狀態**：部署：Ollama 需 32GB 以上記憶體的 Mac，GGUF 由 Unsloth 與 llama.cpp 提供，SGLang 首日支援，另支援 vLLM、Tinker、NVIDIA Dynamo。
 
 ### 🆕 新模型快訊：端側 Agent 推理模型
+
+<a id="upd-kanana-2-o-1.3b"></a>
+* **[Kanana-2-o-1.3b (Kakao：1.53B 全模態小模型同時讀文字、影像與音訊，韓文影像與音訊基準官方公布勝 8B／9B 對手)](https://huggingface.co/kakaocorp/kanana-2-o-1.3b)** `[2026-12-11]` `[開源權重]` `[全模態]` `[端側]` `[ASR]` `[1.53B]` `[Kanana-Open-License]`
+  * **核心優勢**：**Kakao 在 12 月 11 日釋出 Kanana-2-o-1.3b：名義 1.3B、含編碼器共約 1.53B 參數，一顆模型同時吃文字、影像與音訊、回文字。** 組成為 kanana-2-1.3b-instruct 語言模型 (1.29B) 加 tiny 視覺編碼器 (98.7M) 與 tiny 音訊編碼器 (122M)；支援串流語音轉文字與韓英互譯、最多 7 位說話者與 20 分鐘的多人逐字稿 (附說話者標籤與時間戳)、文字或語音觸發的工具呼叫。另附 4-bit 量化版 w4a16 與約 259M 的 DFlash2 投機解碼草稿模型，vLLM 部署與 OpenAI 相容介面一併公開。
+  * **解決痛點 / 推薦場景**：**解決了「端側全模態要嘛太大塞不進裝置、要嘛拆成語音辨識、影像理解、語言模型三套系統串接，延遲與維護成本一起漲」的痛點。** 舊方法：ASR、VLM、LLM 各跑各的，錯誤在管線中間放大；或全送雲端，隱私與每通成本先卡住。甜點區：韓文與英文的會議逐字稿、文件理解、語音助理與端側工具呼叫；想研究小模型如何用 tiny 編碼器換全模態能力的團隊。
+  * **量化基準 (皆 Kakao 官方公布，尚未獨立複現)**：韓文影像理解平均 74.1，官方稱勝 Naver HyperCLOVA X Seed Omni 8B 共 13.1 分；韓文音訊平均 65.6，勝 Krafton Raon-Speech 9B 共 0.3 分 (52 項、六類內部評測)。模型卡細表：KoOCRBench 93.36 (8B 對手 54.25)、KsponSpeech clean 字元錯誤率 7.31、LibriSpeech clean 詞錯誤率 2.26、MMAU-mini 68.50；短板同樣明載：MMLU 57.81 落後 LFM3-Omni-2B 的 61.43、KoNET 60.20 落後 8B 對手的 68.91、多輪工具呼叫 10.13。
+  * **資源**：[🤗 HF 模型卡 (kakaocorp/kanana-2-o-1.3b)](https://huggingface.co/kakaocorp/kanana-2-o-1.3b)
+  * **查證狀態**：模型卡 News 明載 2026/12/11 釋出權重，HF 倉庫最後修改 2026-12-11T07:34:00Z，換算台北 12 月 11 日 15:34，落在窗口內。授權為 Kakao 自訂 Kanana Open License，非 Apache 2.0／MIT，商用條件 (尤其 API 轉售與第三方裝置內嵌) 須先讀授權全文。基準為 Kakao 自家評測，帶 † 者引自對手報告；端側延遲、記憶體占用與耗電未公布，不編造。
 
 * **[LFM2.5-24B-A2B (Liquid AI)](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B)** `[2026-10-13]` 🔥 `[端側Agent]` `[MoE]` `[純推理模型]` `[工具調用]`
   * **核心優勢**：**24B 總參數、每 token 僅 2.45B 運算：專為端側 Agent 打造的純推理模型。** 架構沿 LFM2 路線：40 層（30 層雙門控短卷積＋10 層 GQA）、每 MoE 塊 64 experts、top-4 路由；上下文 32K→131K、詞表 65K→128K（非拉丁語系分詞更好）；預訓練拉到約 33T tokens。後訓練五階段是關鍵：SFT→教師專家化→非 Agent／Agent 兩輪多領域在線蒸餾→直接在 OpenClaw、Hermes Agent、Pi、OpenCode 裡做 Agentic RL，讓模型學會各 harness 的工具與互動模式。客觀指標：16 項基準對打 Qwen3.6-35B-A3B／Gemma-4-26B-A4B-it／Nemotron-3.5-Lightning，工具調用類拿下 5 項第一（AutomationBench 27.69 對次佳 8.72、LiveClaw 48.09 對 38.19、BFCLv4 65.01、ToolSandbox 80.71），三項指令遵循基準全拿第一；推理速度 M5 Max 達 184 tok/s、單張 B300 達 21K tok/s。

@@ -35,6 +35,8 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Kanana-2-o-1.3b (Kakao：1.53B 全模態小模型同時讀文字、影像與音訊，韓文影像與音訊基準官方公布勝 8B／9B 對手)](https://deep-learning-101.github.io/AI-Agent#upd-kanana-2-o-1.3b)** `[2026-12-11]` `[開源權重]` `[全模態]` `[端側]` `[ASR]` `[1.53B]` `[Kanana-Open-License]`
+>- **[Clef 2 (Cloudflare：Qwen4-35B-A3B 底座的決策模型，一次讀文字、JSON 與最多 32 張影像，約 100 毫秒回型別化機率，Apache 2.0)](https://deep-learning-101.github.io/AI-Agent#upd-clef-2)** `[2026-12-11]` `[開源權重]` `[Apache-2.0]` `[決策模型]` `[AI-Agent]` `[多模態]`
 >- **[NVIDIA NeurIPS 2026 開放模型統整：Nemotron-Cascade 奪最佳論文獎、14B 推理模型勝 671B 教師模型](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-neurips2026-cascade)** `[2026-12-08]` `[開源權重]` `[NeurIPS 2026]` `[最佳論文]` `[推理模型]` `[14B]` `[NVIDIA Open Model License]`
 >- **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
 >- **[Uno-Plus (MBZUAI IFM：K2-Horizon 專用投機解碼轉接器、整塊 token 一次起草、單流最高 2.4 倍、輸出與原模型完全一致)](https://deep-learning-101.github.io/AI-Agent#upd-uno-plus)** `[2026-12-06]` `[推論加速]` `[投機解碼]` `[K2-Horizon]` `[SGLang]` `[MIT]` `[無損加速]`
@@ -43,8 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[Sico-GUI (Microsoft：四檔開源 Android 螢幕操作 Agent 模型、MIT 授權、9B 版 AndroidWorld 61.5%)](https://deep-learning-101.github.io/AI-Agent#upd-sico-gui)** `[2026-12-04]` `[開源權重]` `[GUI Agent]` `[電腦操作]` `[Android]` `[MIT]` `[Qwen3.5]`
 >- **[Qwen4-35B-A3B (阿里巴巴：Qwen4 世代首個開源權重模型、原生多模態 MoE、百萬上下文、Apache 2.0)](https://deep-learning-101.github.io/AI-Agent#upd-qwen4-35b-a3b)** `[2026-12-04]` `[開源權重]` `[Apache 2.0]` `[多模態]` `[MoE]` `[1M 上下文]`
 >- **[MedGemma 2 (Google：Gemma 4 底座的開放醫療模型、原生醫療工具呼叫、26B MoE 加 E4B 雙尺寸)](#upd-medgemma-2)** `[2026-12-04]` `[開放模型]` `[醫療 AI]` `[工具呼叫]` `[Gemma 4]` `[MoE]`
->- **[FLUNG-8B (Black Forest Labs：FLUX 團隊首個語言模型、流程匹配寫文章、128 token 整塊並行精修)](https://deep-learning-101.github.io/AI-Agent#upd-flung-8b)** `[2026-12-04]` `[開源權重]` `[流程匹配]` `[非自迴歸]` `[語言模型]` `[CC BY-NC]`
->- **[Plato's Key (史丹佛 Hazy Research：一個旋轉加一個縮放，讓不同 LLM 直接互借事實記憶)](#upd-platos-key)** `[2026-11]` 🔥 `[表徵對齊]` `[柏拉圖表徵假說]` `[跨模型知識遷移]` `[可解釋性]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
