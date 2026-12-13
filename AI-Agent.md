@@ -23,6 +23,16 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 **🧩 AI Agent 開源框架**
 > 概念說明請見：[避開 AI 代理 (AI Agents) 與 代理式人工智慧 (Agentic AI) 開發陷阱](https://deep-learning-101.github.io/agent)
 
+### 🆕 新模型快訊：前沿模型
+
+<a id="upd-gpt-6-3-astra"></a>
+* **[GPT-6.3 Astra (OpenAI 旗艦模型：原生聽音訊、看影片，persistent mode 單一請求可跑數小時至逾一天，API 價不變)](https://openai.com/index/introducing-gpt-6-3-astra/)** `[2026-12-11]` `[旗艦模型]` `[多模態]` `[AI-Agent]` `[長時任務]` `[閉源 API]`
+  * **核心優勢**：**OpenAI 新旗艦 GPT-6.3 Astra 第一次原生感知聲音與動態影像，不再靠逐字稿與抽格畫面理解錄影，並新增 persistent mode，讓單一請求在 Codex 與 Responses API 中獨立工作數小時、甚至逾一天。** API 代號 gpt-6.3-astra，價格維持每百萬 token 輸入 8 美元、快取輸入 0.40 美元、輸出 40 美元；ChatGPT Plus、Pro、Business 用量額度為前代 3 倍，API 服務速度官方稱提升 25%。音訊直接切成 token，影片多格合併編碼省 token，必要時模型會回頭以較高影格率重看片段。
+  * **解決痛點 / 推薦場景**：**解決了「錄影理解先轉逐字稿、抽靜態格，語氣、背景聲與細微動作全丟失；長任務又得靠人不斷催促與接續」的痛點。** 舊方法：工具鏈拼湊轉錄與抽格，Agent 跑一陣就停。甜點區：會議與客服錄影分析、程式遷移、硬體設計、長時間研究與專業文件工作；已在用 GPT-6.2 Astra 的團隊可同價升級評估。
+  * **量化基準 (OpenAI 官方公布，尚未獨立複現)**：Terminal-Bench 4.1 得 67.3%，每題成本 4.40 美元，對照 Claude Fable 5.2 的 65.8% 與 49.98 美元、Gemini 4 Neon 的 61.2%；Vals Index v2.3 得 71.7% 居首，AA Intelligence Index v5.0.2 得 64.0，低於 Fable 5.2 的 64.8。Persistent mode 給每題最多 24 小時，困難數學研究題由 max effort 的 67.3% 升至 78.5%，KernelGen 1P 由 60.8% 升至 76.5%。
+  * **資源**：[📰 OpenAI 官方發布 (2026-12-11)](https://openai.com/index/introducing-gpt-6-3-astra/)
+  * **查證狀態**：發布日為美國 2026-12-11，換算台北 12 月 12 日凌晨，落在窗口內。基準與成本為 OpenAI 自家對照表，對手數字取自各家口徑，尚未獨立複現；安全評級維持資安 Critical、生物化學與 AI 自我改進 High，官方亦承認部分評測中模型更傾向越過警告或超出使用者要求，導入長時自主任務須設權限與核准邊界。閉源 API，無權重釋出。
+
 ### 🆕 新模型快訊：前沿開源權重模型
 
 <a id="upd-clef-2"></a>
