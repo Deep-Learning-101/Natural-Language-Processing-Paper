@@ -35,6 +35,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 ### 🆕 新模型快訊：前沿開源權重模型
 
+<a id="upd-deepseek-v41-flash-1214"></a>
+* **[DeepSeek-V4.1-Flash-1214 (平行工具呼叫縮短 Agent 任務時間，Terminal-Bench 4.1 官方公布 61.1，權重 MIT 授權)](https://api-docs.deepseek.com/updates/)** `[2026-12-14]` `[開源權重]` `[MIT]` `[AI-Agent]` `[電腦操作]` `[推理模型]`
+  * **核心優勢**：**DeepSeek 在 12 月 14 日把 V4.1 Flash 更新為 1214 版，API 名稱與價格不變，權重同步上架 Hugging Face 與 ModelScope 並採 MIT 授權。**新版以平行工具呼叫減少等待工具結果的往返，總輸出長度與 10 月版相近，端到端任務時間因此縮短；官方並稱其與 NVIDIA 及華為 Ascend 950DT 共同訓練。
+  * **解決痛點 / 推薦場景**：**解決了「Agent 能力夠，但一步一步等工具回傳，長任務慢又貴」的痛點。**舊方法：工具依序呼叫，等待時間累積。甜點區：程式開發 Agent、長程終端機任務、需授權後在背景操作電腦的工作流；可在 DeepSeek Harness、Codex、Claude Code 與 OpenCode 等框架中使用電腦操作能力。
+  * **量化基準 (DeepSeek 官方公布，尚未獨立複現)**：Terminal-Bench 4.1 由 39.2 升至 61.1，Terminal-Bench Science 0.1 由 11.3 升至 46.5，OSWorld V2.1 由 74.9 升至 83.3，SWE-sweep 13.1，THU-ResearchMath 65.7。程式 Agent 分數以 Claude Code 框架測得；OSWorld 星號分數為官方 82 題離線子集，THU-ResearchMath 為清華大學 65 題私有測試集。
+  * **資源**：[官方更新紀錄](https://api-docs.deepseek.com/updates/)
+  * **查證狀態**：數字皆為 DeepSeek 自家評測，尚未見獨立複現；不同模型的 OSWorld 比較口徑不完全一致，離線子集分數不可直接與完整測試分數混讀。權重授權以模型卡所載 MIT 為準，商用前仍應核對倉庫授權檔原文。
+
 <a id="upd-clef-2"></a>
 * **[Clef 2 (Cloudflare：Qwen4-35B-A3B 底座的決策模型，一次讀文字、JSON 與最多 32 張影像，約 100 毫秒回型別化機率，Apache 2.0)](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/)** `[2026-12-11]` `[開源權重]` `[Apache-2.0]` `[決策模型]` `[AI-Agent]` `[多模態]`
   * **核心優勢**：**Cloudflare 在 12 月 11 日釋出第二代決策模型 Clef 2：不生成文字，而是讀入狀態與一組型別化問題，一次回傳每個允許答案的機率。** 底座換成 Qwen4 MoE (Qwen4-35B-A3B)，讀文字、JSON 與影像，單次請求最多 32 張影像 (前代 4 張)；典型請求約 100 毫秒回應，長輸入比前代快最多 2.7 倍。Workers AI 託管價不變：每百萬輸入 token 0.24 美元、輸出不收費；權重同步以 Apache 2.0 放上 Hugging Face，可自架。不收音訊與影片，該場景官方指向 Clef-omni。
