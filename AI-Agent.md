@@ -25,6 +25,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 ### 🆕 新模型快訊：前沿模型
 
+<a id="upd-gemini-decision-2"></a>
+* **[Gemini Decision 2 (Google 第二代決策模型：原生多模態直接回選項機率、AA 決策指數 79 並列榜首、Decisions API 累計逾 300 億次判斷，閉源 API)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)** `[2026-12-16]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[多模態]` `[閉源 API]`
+  * **核心優勢**：**Google 在 12 月 15 日發布第二代決策模型 Gemini Decision 2，與 NVIDIA 首款決策模型 Nemotron 3.5 Decision 同日登場：不逐字生成，給輸入與固定問題直接回每個選項的機率，題型 noul (是非)、choice (選擇)、score (評分準則)，與 System One、NVIDIA 決策模型同構。** 原生多模態是它的主場：文字、圖片、音訊、影片、PDF 直接判，客服錄音免先轉文字就能評品質、查合規、做分流，Agent 點擊前可先驗證畫面狀態。單次請求最多 1,000 道題，輸入加問題合計上限 256K token，共用輸入只計費一次。價格每百萬輸入 token 0.1 美元、輸出免費，AI Studio 有免費額度，Google Cloud Gemini for business 公開預覽，支援 OpenRouter、LangChain、LiteLLM 等框架。閉源 API，無權重釋出。
+  * **解決痛點 / 推薦場景**：**解決了「Agent 與營運流程裡大量有界判斷 (路由、分流、合規檢查、工具選擇) 交給生成模型逐字推理，又慢又貴、還要解析格式，且錄音與影片得先轉文字或抽格」的痛點。** 舊方法：生成模型做分類與檢查，延遲以秒計；多模態輸入先經 ASR 或截圖分析管線，資訊在轉換中流失。甜點區：客服錄音品質與合規判讀、文件與合約批次檢查、Agent 路由與工具選擇、RAG 重排序；資料可以上雲、想用託管 API 快速上判斷層的團隊。誠實講定位：閉源 API，資料須送 Google 雲端，地端與資料不出境場景不適用，那是同日 NVIDIA 開放權重模型的市場；繁體中文表現尚無公開評測。
+  * **量化基準 (皆 Google 公布，榜單為 Artificial Analysis，尚未獨立複現)**：Artificial Analysis 決策指數 79 分，與 Fastino GLiDE v1.3 並列榜首，較第一代高 13 分；API 端到端延遲 120 到 170 毫秒。官方稱進步最大的是多步驟推理、256K 長上下文、評分準則、多語言與原生多模態任務。量級證據：Decisions API 2026 年 11 月上線以來，Google 內部與外部開發者已完成逾 300 億次判斷，YouTube 推薦內容品質評估、Google Shopping 報價篩選已在正式環境使用。
+  * **資源**：[📰 Google 官方部落格 (2026-12-15)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) | [📰 iThome 中文報導 (2026-12-16)](https://www.ithome.com.tw/news/181393) | [📰 同日對照：NVIDIA Nemotron 3.5 Decision 快訊](https://deep-learning-101.github.io/News/2026-12-16-nemotron-3-5-decision)
+  * **查證狀態**：發布日 2026-12-15，台北 12 月 16 日。79 分、延遲與 300 億次皆為 Google 公布口徑 (榜單為 Artificial Analysis)，尚未獨立複現，本站亦未實測；300 億次的計算方式由 Google 定義。閉源 API，資料須送 Google 雲端，地端與資料不出境場景不適用。繁體中文專項表現尚無公開評測，台灣場景導入前須以自有題庫驗證。
+
 <a id="upd-gpt-6-3-astra"></a>
 * **[GPT-6.3 Astra (OpenAI 旗艦模型：原生聽音訊、看影片，persistent mode 單一請求可跑數小時至逾一天，API 價不變)](https://openai.com/index/introducing-gpt-6-3-astra/)** `[2026-12-11]` `[旗艦模型]` `[多模態]` `[AI-Agent]` `[長時任務]` `[閉源 API]`
   * **核心優勢**：**OpenAI 新旗艦 GPT-6.3 Astra 第一次原生感知聲音與動態影像，不再靠逐字稿與抽格畫面理解錄影，並新增 persistent mode，讓單一請求在 Codex 與 Responses API 中獨立工作數小時、甚至逾一天。** API 代號 gpt-6.3-astra，價格維持每百萬 token 輸入 8 美元、快取輸入 0.40 美元、輸出 40 美元；ChatGPT Plus、Pro、Business 用量額度為前代 3 倍，API 服務速度官方稱提升 25%。音訊直接切成 token，影片多格合併編碼省 token，必要時模型會回頭以較高影格率重看片段。

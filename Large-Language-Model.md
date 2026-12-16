@@ -35,6 +35,7 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Gemini Decision 2 (Google 第二代決策模型：原生多模態直接回選項機率、AA 決策指數 79 並列榜首、API 累計逾 300 億次判斷，閉源 API)](https://deep-learning-101.github.io/AI-Agent#upd-gemini-decision-2)** `[2026-12-16]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[多模態]` `[閉源 API]`
 >- **[Nemotron 3.5 Decision (NVIDIA 首款決策模型：8.5B 開放權重、不生成文字直接回選項機率，Decision Index 中位延遲約 18 毫秒，OpenMDW 1.1)](https://deep-learning-101.github.io/AI-Agent#upd-nemotron-3-5-decision)** `[2026-12-16]` `[開放權重]` `[OpenMDW-1.1]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[8.5B]`
 >- **[DeepSeek-V4.1-Flash-1214 (平行工具呼叫縮短 Agent 任務時間，Terminal-Bench 4.1 官方公布 61.1，權重 MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-deepseek-v41-flash-1214)** `[2026-12-14]` `[開源權重]` `[MIT]` `[AI-Agent]` `[電腦操作]` `[推理模型]`
 >- **[GPT-6.3 Astra (OpenAI 旗艦模型：原生聽音訊、看影片，persistent mode 單一請求可跑數小時至逾一天，API 價不變)](https://deep-learning-101.github.io/AI-Agent#upd-gpt-6-3-astra)** `[2026-12-11]` `[旗艦模型]` `[多模態]` `[AI-Agent]` `[長時任務]` `[閉源 API]`
@@ -44,7 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
 >- **[Uno-Plus (MBZUAI IFM：K2-Horizon 專用投機解碼轉接器、整塊 token 一次起草、單流最高 2.4 倍、輸出與原模型完全一致)](https://deep-learning-101.github.io/AI-Agent#upd-uno-plus)** `[2026-12-06]` `[推論加速]` `[投機解碼]` `[K2-Horizon]` `[SGLang]` `[MIT]` `[無損加速]`
 >- **[NVIDIA NIM 調校 (NVIDIA：不換模型只調執行期設定、開源模型每 GPU 吞吐最高約 2 倍、37 模型幾何平均 1.39 倍)](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-nim-tuning)** `[2026-12-04]` `[推論加速]` `[NIM]` `[vLLM]` `[投機解碼]` `[KV 快取]` `[基準報告]`
->- **[Ash (Multiverse Computing：把開源 VLA π0.5 壓到約 1.5B、邊緣端可跑、模擬基準反勝原版)](https://deep-learning-101.github.io/AI-Agent#upd-ash-vla)** `[2026-12-04]` `[開源權重]` `[VLA]` `[機器人]` `[邊緣運算]` `[模型壓縮]` `[CompactifAI]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
