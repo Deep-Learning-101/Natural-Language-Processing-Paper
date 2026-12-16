@@ -35,6 +35,14 @@ tags: ["AI Agent", "MCP", "開發工具", "LLM"]
 
 ### 🆕 新模型快訊：前沿開源權重模型
 
+<a id="upd-nemotron-3-5-decision"></a>
+* **[Nemotron 3.5 Decision (NVIDIA 首款決策模型：8.5B 開放權重、不生成文字直接回選項機率，Decision Index 中位延遲約 18 毫秒，OpenMDW 1.1)](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)** `[2026-12-16]` `[開放權重]` `[OpenMDW-1.1]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[8.5B]`
+  * **核心優勢**：**NVIDIA 在 12 月 15 日美國時間發布首款決策模型 Nemotron 3.5 Decision：不生成文字，給狀態 (文字或 JSON)、問題與有限選項，直接回每個選項的機率，低信心可自動升級給大模型或真人。** 8.5B 稠密模型，底座 Mistral Ministral 3 (Apache 2.0)，源自 Nemotron-Labs-Diffusion-8B，雙向注意力，128K 上下文，單一請求最多 512 個問題、每題 256 個選項，訓練逾 1,900 萬筆 (多為合成／開源)。雙模式：快速模式狀態讀一次答全部問題，精準模式 (預設) 每題重讀狀態。託管端點走 `/v1/systemone`，問題型別與 System One 的 noul 格式相同；權重 OpenMDW 1.1 開放，BF16 約 17GB 可地端，NVFP4 約 7.09GB 需 Blackwell FP4；HF、build.nvidia.com 免費端點、OpenRouter、NIM、vLLM／SGLang／llama.cpp 皆可取得，官方另公開 NeMo AutoModel 與 PyTorch 後訓練流程。
+  * **解決痛點 / 推薦場景**：**解決了「Agent 每一步的小判斷 (用哪個工具、動作安不安全、要不要升級真人) 交給大模型推理寫文字，又慢又貴、程式還要解析是／否且不知道把握程度」的痛點。** 舊方法：生成模型做分類與路由，延遲以秒計、輸出格式要另外驗證。甜點區：資安檢查 (提示注入、敏感資料)、工具與模型路由、業務分流與表單判斷；想在生成模型前面加一層便宜快速、可調門檻判斷層的團隊。誠實講定位：它是判斷層不是生成模型，答案選項必須有界；繁體中文表現尚無公開評測，台灣場景須先用自有題庫驗證。
+  * **量化基準 (榜單為獨立評測、夥伴數字皆 NVIDIA 公布且各用各的資料集，尚未獨立複現)**：Decision Index 單張 RTX PRO 6000 中位延遲約 18 毫秒，5B 到 10B 級距最快；EXO Labs local.ai 在 DGX Spark 落在速度與準確度前緣。Thoughtworks 銀行助理基準抓到 59/66 個隱藏提示注入、敏感資料 72/72，每則檢查 0.48 秒，對照推理模型 14.2 秒；CrowdStrike 微調後準確度相對提升 15%、運算約五分之一；Harvey 法律安全檢查誤報最少；SAP 發票 4,062 筆答對 98.7%、重複發票偵測近 100%。後訓練：Docusign 文件分類 F1 66.5 到 82.2、Plurai 希伯來文檢索重排序 37.6 到 52.3、WRITER 潛在客戶評分 55.0 到 72.0。類別背景：決策模型 2026 年 9 月中出現，10 月底占 OpenRouter 請求量逾 20% (以 token 或花費計占比小很多)。
+  * **資源**：[📰 NVIDIA 技術部落格 (2026-12-15)](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) | [🧪 build.nvidia.com 模型頁與免費端點](https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b) | [📰 TechOrange 中文報導 (2026-12-16)](https://techorange.com/2026/12/16/nvidia-nemotron-decision-model-for-agents/)
+  * **查證狀態**：發布日為美國 2026-12-15，台北 12 月 16 日。59/66 是約 89% 攔截率、不是全抓；夥伴數字為 NVIDIA 公布、各用各的資料集與指標，不可交叉比較，尚未獨立複現，本站亦未實測。繁體中文表現尚無公開評測。NVFP4 權重需支援 FP4 的 Blackwell GPU，一般顯卡請用 BF16 版。授權 OpenMDW 1.1 (底層 Ministral 3 為 Apache 2.0)，商用前仍應核對授權全文。
+
 <a id="upd-deepseek-v41-flash-1214"></a>
 * **[DeepSeek-V4.1-Flash-1214 (平行工具呼叫縮短 Agent 任務時間，Terminal-Bench 4.1 官方公布 61.1，權重 MIT 授權)](https://api-docs.deepseek.com/updates/)** `[2026-12-14]` `[開源權重]` `[MIT]` `[AI-Agent]` `[電腦操作]` `[推理模型]`
   * **核心優勢**：**DeepSeek 在 12 月 14 日把 V4.1 Flash 更新為 1214 版，API 名稱與價格不變，權重同步上架 Hugging Face 與 ModelScope 並採 MIT 授權。**新版以平行工具呼叫減少等待工具結果的往返，總輸出長度與 10 月版相近，端到端任務時間因此縮短；官方並稱其與 NVIDIA 及華為 Ascend 950DT 共同訓練。
