@@ -35,6 +35,7 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[NVIDIA Kumo-Labs TLP (表格當新模態餵 LLM，低標籤量 AUROC 較表格編碼器最高高 22%，權重開放)](https://deep-learning-101.github.io/Large-Language-Model#upd-kumo-tlp)** `[2026-12-16]` `[開源權重]` `[表格模型]` `[多模態]` `[Nemotron]`
 >- **[Gemini Decision 2 (Google 第二代決策模型：原生多模態直接回選項機率、AA 決策指數 79 並列榜首、API 累計逾 300 億次判斷，閉源 API)](https://deep-learning-101.github.io/AI-Agent#upd-gemini-decision-2)** `[2026-12-16]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[多模態]` `[閉源 API]`
 >- **[Nemotron 3.5 Decision (NVIDIA 首款決策模型：8.5B 開放權重、不生成文字直接回選項機率，Decision Index 中位延遲約 18 毫秒，OpenMDW 1.1)](https://deep-learning-101.github.io/AI-Agent#upd-nemotron-3-5-decision)** `[2026-12-16]` `[開放權重]` `[OpenMDW-1.1]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[8.5B]`
 >- **[DeepSeek-V4.1-Flash-1214 (平行工具呼叫縮短 Agent 任務時間，Terminal-Bench 4.1 官方公布 61.1，權重 MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-deepseek-v41-flash-1214)** `[2026-12-14]` `[開源權重]` `[MIT]` `[AI-Agent]` `[電腦操作]` `[推理模型]`
@@ -44,7 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[NVIDIA NeurIPS 2026 開放模型統整：Nemotron-Cascade 奪最佳論文獎、14B 推理模型勝 671B 教師模型](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-neurips2026-cascade)** `[2026-12-08]` `[開源權重]` `[NeurIPS 2026]` `[最佳論文]` `[推理模型]` `[14B]` `[NVIDIA Open Model License]`
 >- **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
 >- **[Uno-Plus (MBZUAI IFM：K2-Horizon 專用投機解碼轉接器、整塊 token 一次起草、單流最高 2.4 倍、輸出與原模型完全一致)](https://deep-learning-101.github.io/AI-Agent#upd-uno-plus)** `[2026-12-06]` `[推論加速]` `[投機解碼]` `[K2-Horizon]` `[SGLang]` `[MIT]` `[無損加速]`
->- **[NVIDIA NIM 調校 (NVIDIA：不換模型只調執行期設定、開源模型每 GPU 吞吐最高約 2 倍、37 模型幾何平均 1.39 倍)](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-nim-tuning)** `[2026-12-04]` `[推論加速]` `[NIM]` `[vLLM]` `[投機解碼]` `[KV 快取]` `[基準報告]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
@@ -606,6 +606,16 @@ SLM 是實現數據絕對隱私與端側斷網運行的首選。 在 8GB 記憶�
 
 ### 3. 企業雲端全託管服務 (Enterprise Cloud API)
 適合已經建立在三大公有雲生態系，追求穩定性、免維護基礎設施的企業開發者。
+
+### 表格與結構化資料
+
+<a id="upd-kumo-tlp"></a>
+* **[NVIDIA Kumo-Labs Tabular Language Prediction (把表格當新模態餵給 LLM，低標籤量二元分類 AUROC 較表格編碼器最高高 22%)](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model)** `[2026-12-16]` `[開源權重]` `[表格模型]` `[多模態]` `[Nemotron]` `[企業資料]`
+  * **核心優勢**：**NVIDIA 於台北時間 12 月 16 日 02:00 發布 Kumo-Labs Tabular Language Prediction (TLP)，KumoTabular 表格基礎模型編碼器讀標籤列與查詢列，經訓練好的 projector 壓成少量 token 注入 Nemotron 3 Nano (262K 上下文)，讓 LLM 同時讀表格數值與欄位語意。**純合成資料預訓練 (WorldSCM)，10,000 步、逾 100 萬個生成範例；僅支援分類、最多 10 類，須附表格與欄位文字說明；權重在 Hugging Face、程式碼在 GitHub (structured-data-models)。
+  * **解決痛點 / 推薦場景**：**解決了「企業表格資料進不了 LLM，硬塞成文字又慢又丟失結構」的痛點。**舊方法：把整張表轉成文字餵模型，或另訓一顆不懂語意的表格模型。甜點區：詐欺偵測、流失預測、信用分級等標籤量少又需要欄位語意的企業分類任務。
+  * **量化基準 (官方自測，尚未獨立複現)**：TabArena、BeyondArena、STRABLE 共 31 個分類資料集，上下文至 8,192 列；低標籤量時二元分類 AUROC 較表格編碼器最高高 22%、較 LLM 高 12%，編碼器需 64 至 256 列才追平 TLP 用 2 列的表現；LLM 還跑得動的最大上下文下推論快 15 倍。
+  * **資源**：[NVIDIA 官方部落格 (2026-12-15T18:00Z，台北 12-16 02:00)](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model)；[權重 (Hugging Face)](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor)
+  * **查證狀態**：授權 OpenMDW-1.1 可商用，Nemotron 部分另受 Nemotron Open Model License 約束，商用前核對倉庫授權原文。參數總量官方部落格未寫，本則不載；基準為官方自測，合成資料預訓練在真實企業資料上的落差待實測。
 
 ## Speech
 **🔊 Speech-to-Speech LLM (端對端語音大模型)**
