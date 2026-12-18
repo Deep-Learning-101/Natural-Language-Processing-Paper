@@ -35,6 +35,7 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Mistral 5 Nano / Flash Preview (與 NVIDIA 共同預訓練的開放權重 MoE，Nano 95B 單卡可跑、Flash 422B)](https://deep-learning-101.github.io/Large-Language-Model#upd-mistral-5)** `[2026-12-17]` `[開放權重]` `[MoE]` `[多模態]` `[主權 AI]`
 >- **[NVIDIA Kumo-Labs TLP (表格當新模態餵 LLM，低標籤量 AUROC 較表格編碼器最高高 22%，權重開放)](https://deep-learning-101.github.io/Large-Language-Model#upd-kumo-tlp)** `[2026-12-16]` `[開源權重]` `[表格模型]` `[多模態]` `[Nemotron]`
 >- **[Gemini Decision 2 (Google 第二代決策模型：原生多模態直接回選項機率、AA 決策指數 79 並列榜首、API 累計逾 300 億次判斷，閉源 API)](https://deep-learning-101.github.io/AI-Agent#upd-gemini-decision-2)** `[2026-12-16]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[多模態]` `[閉源 API]`
 >- **[Nemotron 3.5 Decision (NVIDIA 首款決策模型：8.5B 開放權重、不生成文字直接回選項機率，Decision Index 中位延遲約 18 毫秒，OpenMDW 1.1)](https://deep-learning-101.github.io/AI-Agent#upd-nemotron-3-5-decision)** `[2026-12-16]` `[開放權重]` `[OpenMDW-1.1]` `[決策模型]` `[AI-Agent]` `[判斷層]` `[8.5B]`
@@ -44,7 +45,6 @@ tags: ["LLM", "AI Agent", "RAG", "Fine-tuning"]
 >- **[Clef 2 (Cloudflare：Qwen4-35B-A3B 底座的決策模型，一次讀文字、JSON 與最多 32 張影像，約 100 毫秒回型別化機率，Apache 2.0)](https://deep-learning-101.github.io/AI-Agent#upd-clef-2)** `[2026-12-11]` `[開源權重]` `[Apache-2.0]` `[決策模型]` `[AI-Agent]` `[多模態]`
 >- **[NVIDIA NeurIPS 2026 開放模型統整：Nemotron-Cascade 奪最佳論文獎、14B 推理模型勝 671B 教師模型](https://deep-learning-101.github.io/AI-Agent#upd-nvidia-neurips2026-cascade)** `[2026-12-08]` `[開源權重]` `[NeurIPS 2026]` `[最佳論文]` `[推理模型]` `[14B]` `[NVIDIA Open Model License]`
 >- **[Ling 3.2 Flash (螞蟻集團 InclusionAI：560B 旗艦權重落地、每 token 只激活 25B、原生多模態、MIT 授權)](https://deep-learning-101.github.io/AI-Agent#upd-ling-3.2-flash)** `[2026-12-07]` `[開源權重]` `[MIT]` `[多模態]` `[MoE]` `[560B]` `[1M 上下文]`
->- **[Uno-Plus (MBZUAI IFM：K2-Horizon 專用投機解碼轉接器、整塊 token 一次起草、單流最高 2.4 倍、輸出與原模型完全一致)](https://deep-learning-101.github.io/AI-Agent#upd-uno-plus)** `[2026-12-06]` `[推論加速]` `[投機解碼]` `[K2-Horizon]` `[SGLang]` `[MIT]` `[無損加速]`
 >- 👉 **[看全部更新 →](https://deep-learning-101.github.io/UPDATE)**（本頁快訊只列最新 10 則，完整更新紀錄在 UPDATE 頁）
 
 ---
@@ -331,6 +331,14 @@ SLM 是實現數據絕對隱私與端側斷網運行的首選。 在 8GB 記憶�
 
 ## LLM
 **🏛️ Large Language Models (大型語言模型)**
+
+<a id="upd-mistral-5"></a>
+* **[Mistral 5 Nano / Flash Preview (Mistral 與 NVIDIA Nemotron Coalition 共同預訓練的開放權重 MoE，Nano 95B 單張 Hopper GPU 可跑、Flash 422B 對標 DeepSeek 與 Qwen 最新開放模型)](https://mistral.ai/news/mistral-5/)** `[2026-12-17]` `[開放權重]` `[MoE]` `[多模態]` `[主權 AI]` `[資安防禦]`
+  * **核心優勢**：**Mistral 於台北時間 12 月 17 日 20:00 發布 Mistral 5 家族預覽版 (代號 NemoChonks)，與 NVIDIA 在 DSX AI Factory 共同預訓練、Mistral 後訓練；Nano 總參數約 95B、啟用約 7B，單張 NVIDIA Hopper GPU 可跑，Flash 約 422B、啟用約 24B，兩者皆為文字加影像輸入的多模態模型。**權重在 Hugging Face，API 定價 Flash 每百萬 token 輸入 0.21 美元、輸出 0.60 美元，Nano 為其一半。
+  * **解決痛點 / 推薦場景**：**解決了「前沿級開放模型動輒兆級參數，企業想自架在自家機房或 VPC 卻養不起」的痛點。**舊方法：用閉源 API 把敏感資料送出門，或自架小模型犧牲能力。甜點區：主權 AI 與資安防禦場景，官方主打 Nano 在資安防禦任務以單卡追平大它 28 倍的開放模型，防禦能力跑在自己基礎設施上、不怕供應商改價或停供。
+  * **量化基準 (官方公布，尚未獨立複現)**：Flash 在 Artificial Analysis Intelligence Index v5.0.2 得 40.4 分；官方以自家 monorepo 200 個已合併 PR 做成未污染評測，Flash 解題率 77%，Nano 宣稱勝過上一代 Mistral Large 4 且快 15 倍以上；第三方 Surge AI 評測 Flash 對 Kimi K3.1 勝率 68%、對 DeepSeek-V4.1-Flash-1214 勝率 64%。
+  * **資源**：[Mistral 官方發布 (2026-12-17T12:00Z，台北 12-17 20:00)](https://mistral.ai/news/mistral-5/)
+  * **查證狀態**：授權為 Mistral Ecosystem Open-Weight 5 (修改版 MIT)，模型託管商與大型企業營利使用須另簽商業約，不是無條件開放，商用前核對授權原文。本則為 Preview 版，官方明說後續還會改進；基準多為官方公布或官方委託評測，外部獨立複現與紅隊結果尚未公布。
 
 <a id="upd-platos-key"></a>
 * **[Plato's Key (史丹佛 Hazy Research：一個旋轉加一個縮放，讓不同 LLM 直接互借事實記憶)](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)** `[2026-11]` 🔥 `[表徵對齊]` `[柏拉圖表徵假說]` `[跨模型知識遷移]` `[可解釋性]`
